@@ -1,0 +1,6 @@
+Weekly Client Delivery Standup - Monday Morning
+We reviewed the Q1 automation rollout and agreed on the next steps for the sprint.
+- Thabo will send the updated API schema to the client by Friday.
+- Nomsa needs to fix the authentication timeout bug urgently before tomorrow.
+- @Brian to prepare the demo environment and test the webhook retries by Wednesday.
+- Someone should clean up the old staging logs when there is time.

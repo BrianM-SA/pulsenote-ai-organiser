@@ -1,0 +1,6 @@
+Data Analytics Internship & Portfolio Prep
+We finished Week 1 data cleaning for the Learner Opportunity Dataset.
+- Submit the Week 1 Data Dictionary link on the portal by today.
+- Review Python FastAPI async docs before 15 Jan 2027.
+- @Lerato to share the SQL practice dataset by end of week.
+- Research free-tier deployment options on Render or Railway.

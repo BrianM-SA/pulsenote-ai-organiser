@@ -1,0 +1,5 @@
+Voice note after commuting:
+Okay so today was hectic, remember to email Dr Govender my application link before EOD!
+Also I need to finish writing the unit tests for the organiser app in 3 days.
+Don't forget to book a dentist appointment next Tuesday.
+Might be nice to refactor the CSS later whenever I have a free weekend.

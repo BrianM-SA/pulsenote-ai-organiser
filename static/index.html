@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseNote — AI Personal Organiser</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">PN</div>
+      <div>
+        <h1>PulseNote</h1>
+        <p class="subtitle">AI-Powered Note Sense-Maker &amp; Action Organiser</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="provider-badge" class="badge badge-info">Checking AI...</span>
+      <div class="stats-pills">
+        <span class="pill">Open: <strong id="stat-open">0</strong></span>
+        <span class="pill pill-warn">Due Today: <strong id="stat-today">0</strong></span>
+        <span class="pill pill-danger">Overdue: <strong id="stat-overdue">0</strong></span>
+        <span class="pill pill-success">Done: <strong id="stat-done">0</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT COLUMN: Note Input & Ask Your Notes -->
+    <section class="col-left">
+      <div class="card">
+        <div class="card-header">
+          <h2>1. Make Sense of Messy Notes</h2>
+          <div id="sample-buttons" class="sample-buttons"></div>
+        </div>
+        <form id="note-form">
+          <div class="row-2">
+            <input type="text" id="note-title" placeholder="Note title (optional, auto-detected)" />
+            <input type="text" id="note-project" placeholder="Project tag (optional, e.g. Work, Studies)" />
+          </div>
+          <textarea id="note-text" rows="8" placeholder="Paste meeting notes, a voice-note transcript, or messy reminders here..." required></textarea>
+          <div class="form-actions">
+            <button type="submit" id="analyze-btn" class="btn btn-primary">Extract Summary &amp; Action Items</button>
+            <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+          </div>
+        </form>
+
+        <div id="latest-result" class="latest-result hidden">
+          <div class="result-meta">
+            <span class="badge badge-project" id="res-project"></span>
+            <span class="badge badge-muted" id="res-provider"></span>
+          </div>
+          <h3>Summary</h3>
+          <p id="res-summary"></p>
+          <h3>Extracted Action Items</h3>
+          <ul id="res-items" class="mini-list"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ask Your Notes</h2>
+        <p class="muted">Query across all saved notes and action items (e.g., <em>"What is overdue?"</em> or <em>"What does Thabo need to do?"</em>).</p>
+        <form id="ask-form" class="ask-row">
+          <input type="text" id="ask-input" placeholder="Ask a question about your notes..." required />
+          <button type="submit" class="btn btn-secondary">Ask</button>
+        </form>
+        <div id="ask-answer" class="ask-answer hidden"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Focus, Unified Action Items, Saved Notes -->
+    <section class="col-right">
+      <div class="card focus-card">
+        <div class="card-header">
+          <h2>What Matters Most Today</h2>
+          <span class="muted" id="focus-date"></span>
+        </div>
+        <div id="focus-list" class="focus-list">
+          <p class="muted">No open action items yet. Paste a note on the left to get started!</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>2. All Action Items</h2>
+          <div class="filters">
+            <input type="search" id="filter-search" placeholder="Search tasks or owners..." />
+            <select id="filter-status">
+              <option value="All">All Statuses</option>
+              <option value="Open" selected>Open</option>
+              <option value="Done">Done</option>
+            </select>
+            <select id="filter-priority">
+              <option value="All">All Priorities</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <select id="filter-project">
+              <option value="All">All Projects</option>
+            </select>
+          </div>
+        </div>
+        <div id="items-list" class="items-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Saved Notes History</h2>
+          <span class="muted" id="notes-count">0 notes</span>
+        </div>
+        <div id="notes-list" class="notes-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
